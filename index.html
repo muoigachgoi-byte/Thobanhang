@@ -1,0 +1,457 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fulfillment Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- ══════════════════ SIDEBAR ══════════════════ -->
+    <aside>
+      <div class="logo">
+        <svg
+          class="logo-icon"
+          viewBox="0 0 32 32"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+        >
+          <rect width="32" height="32" rx="8" fill="var(--accent)" />
+          <path
+            d="M8 12l8-4 8 4v8l-8 4-8-4v-8z"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M8 12l8 4 8-4"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M16 16v8"
+            stroke="#fff"
+            stroke-width="1.5"
+            stroke-linecap="round"
+          />
+          <path
+            d="M12 10l8 4"
+            stroke="rgba(255,255,255,.4)"
+            stroke-width="1"
+            stroke-linecap="round"
+          />
+        </svg>
+        <div>
+          <div class="logo-text">Fulflo</div>
+          <div class="logo-sub">Dashboard</div>
+        </div>
+      </div>
+
+      <nav>
+        <div class="nav-item active">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <rect x="3" y="3" width="7" height="7" rx="1" />
+              <rect x="14" y="3" width="7" height="7" rx="1" />
+              <rect x="3" y="14" width="7" height="7" rx="1" />
+              <rect x="14" y="14" width="7" height="7" rx="1" />
+            </svg>
+            Tổng quan
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"
+              />
+              <path d="M16 3H8v4h8V3z" />
+            </svg>
+            Sản phẩm
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+            Nhập kho
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"
+              />
+              <rect x="9" y="3" width="6" height="4" rx="1" />
+              <path d="M9 12h6M9 16h4" />
+            </svg>
+            Đơn hàng
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 10h18M7 15h.01M11 15h2" />
+              <rect x="2" y="6" width="20" height="12" rx="2" />
+            </svg>
+            Hoàn trả
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4l3 3" />
+            </svg>
+            Phụ phí
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+            </svg>
+            Tài chính
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+
+        <div class="nav-item">
+          <div class="nav-item-left">
+            <svg
+              class="icon"
+              width="15"
+              height="15"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"
+              />
+            </svg>
+            Tải xuống
+          </div>
+          <svg
+            class="chevron"
+            width="13"
+            height="13"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </div>
+      </nav>
+
+      <div class="nav-divider"></div>
+      <div class="nav-footer">
+        <div class="nav-item">Cài đặt</div>
+        <div class="nav-item">Trung tâm hỗ trợ</div>
+        <div class="nav-divider"></div>
+        <div class="nav-item">Tên tài khoản</div>
+      </div>
+    </aside>
+
+    <!-- ══════════════════ MAIN ══════════════════ -->
+    <main>
+      <header>
+        <div class="page-title">Tổng quan</div>
+        <div style="display: flex; align-items: center; gap: 10px">
+          <div class="time-toggle">
+            <button class="time-btn active" onclick="setTime(this)">
+              Thời gian
+            </button>
+            <button class="time-btn" onclick="setTime(this)">
+              Thời gian thực
+            </button>
+          </div>
+          <button
+            class="theme-toggle"
+            id="themeBtn"
+            onclick="toggleTheme()"
+            title="Chuyển giao diện"
+          >
+            <!-- icon injected by JS -->
+          </button>
+        </div>
+      </header>
+
+      <div class="content">
+        <!-- STAT CARDS — rendered by JS -->
+        <div class="stats-row" id="statsRow"></div>
+
+        <!-- MID ROW -->
+        <div class="mid-row">
+          <!-- BAR CHART CARD -->
+          <div class="chart-card">
+            <div class="card-header">
+              <div>
+                <div class="card-title">Xu hướng đơn hàng</div>
+                <div class="card-sub">Theo dõi qua các tháng</div>
+              </div>
+              <div class="seg-toggle">
+                <button class="seg-btn active" onclick="setSeg(this, 'both')">
+                  Cả 2
+                </button>
+                <button class="seg-btn" onclick="setSeg(this, 'b2c')">
+                  B2C
+                </button>
+                <button class="seg-btn" onclick="setSeg(this, 'done')">
+                  Đơn hoàn
+                </button>
+              </div>
+            </div>
+
+            <!-- Bar chart injected by JS -->
+            <div class="bar-chart" id="barChart"></div>
+
+            <div class="chart-legend">
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #4f6ef7"></div>
+                B2C
+              </div>
+              <div class="legend-item">
+                <div class="legend-dot" style="background: #6b7280"></div>
+                Đơn hoàn
+              </div>
+            </div>
+          </div>
+
+          <!-- ISSUES CARD -->
+          <div class="issues-card">
+            <div class="card-header">
+              <div class="card-title">Vấn đề cần xử lý</div>
+            </div>
+
+            <div class="donut-wrap">
+              <svg width="140" height="140" viewBox="0 0 140 140" id="donutSvg">
+                <!-- Track -->
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="#2a2e36"
+                  stroke-width="18"
+                />
+                <!-- Segments (animated by JS) -->
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="var(--yellow)"
+                  stroke-width="18"
+                  stroke-linecap="butt"
+                  stroke-dasharray="0 327"
+                  transform="rotate(-90 70 70)"
+                  id="donutYellow"
+                  style="transition: stroke-dasharray 1s ease"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="var(--blue)"
+                  stroke-width="18"
+                  stroke-linecap="butt"
+                  stroke-dasharray="0 327"
+                  transform="rotate(-90 70 70)"
+                  id="donutBlue"
+                  style="transition: stroke-dasharray 1s 0.15s ease"
+                />
+                <circle
+                  cx="70"
+                  cy="70"
+                  r="52"
+                  fill="none"
+                  stroke="var(--red)"
+                  stroke-width="18"
+                  stroke-linecap="butt"
+                  stroke-dasharray="0 327"
+                  transform="rotate(-90 70 70)"
+                  id="donutRed"
+                  style="transition: stroke-dasharray 1s 0.3s ease"
+                />
+              </svg>
+              <div class="donut-label">
+                <div class="donut-num" id="issueTotal">0</div>
+                <div class="donut-sub">Vấn đề</div>
+              </div>
+            </div>
+
+            <!-- Issue rows injected by JS -->
+            <div class="issue-rows" id="issueRows"></div>
+          </div>
+        </div>
+
+        <!-- COST CARD -->
+        <div class="cost-card">
+          <div class="card-header">
+            <div>
+              <div class="card-title">Chi phí fulfillment hàng tháng</div>
+              <div class="card-sub">
+                Phân tích theo danh mục — đơn vị: triệu VNĐ
+              </div>
+            </div>
+          </div>
+          <!-- Cost bars injected by JS -->
+          <div class="cost-bars" id="costBars"></div>
+        </div>
+      </div>
+      <!-- .content -->
+    </main>
+
+    <script src="main.js"></script>
+  </body>
+</html>
