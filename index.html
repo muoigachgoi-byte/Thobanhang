@@ -1,226 +1,449 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="vi">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Fulfillment Dashboard</title>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-
-<!-- ══════════════════ SIDEBAR ══════════════════ -->
-<aside>
-  <div class="logo">
-    <svg class="logo-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <rect width="32" height="32" rx="8" fill="var(--accent)"/>
-      <path d="M8 12l8-4 8 4v8l-8 4-8-4v-8z" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M8 12l8 4 8-4"                  stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>
-      <path d="M16 16v8"                        stroke="#fff" stroke-width="1.5" stroke-linecap="round"/>
-      <path d="M12 10l8 4"                      stroke="rgba(255,255,255,.4)" stroke-width="1" stroke-linecap="round"/>
-    </svg>
-    <div>
-      <div class="logo-text">Fulflo</div>
-      <div class="logo-sub">Dashboard</div>
-    </div>
-  </div>
-
-  <nav>
-    <div class="nav-item active">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/>
-          <rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>
-        </svg>
-        <span>Tổng quan</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M20 7H4a2 2 0 00-2 2v6a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2z"/>
-          <path d="M16 3H8v4h8V3z"/>
-        </svg>
-        <span>Sản phẩm</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M5 12h14M12 5l7 7-7 7"/>
-        </svg>
-        <span>Nhập kho</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2"/>
-          <rect x="9" y="3" width="6" height="4" rx="1"/>
-          <path d="M9 12h6M9 16h4"/>
-        </svg>
-        <span>Đơn hàng</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 10h18M7 15h.01M11 15h2"/>
-          <rect x="2" y="6" width="20" height="12" rx="2"/>
-        </svg>
-        <span>Hoàn trả</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/>
-        </svg>
-        <span>Phụ phí</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/>
-        </svg>
-        <span>Tài chính</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-
-    <div class="nav-item">
-      <div class="nav-item-left">
-        <svg class="icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
-        </svg>
-        <span>Tải xuống</span>
-      </div>
-      <svg class="chevron" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-    </div>
-  </nav>
-
-  <div class="nav-divider"></div>
-  <div class="nav-footer">
-    <div class="nav-item">Cài đặt</div>
-    <div class="nav-item">Trung tâm hỗ trợ</div>
-    <div class="nav-divider"></div>
-    <div class="nav-item">Tên tài khoản</div>
-  </div>
-</aside>
-
-<!-- ══════════════════ MAIN ══════════════════ -->
-<main>
-  <header>
-    <div class="page-title">Tổng quan</div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div class="time-toggle">
-        <button class="time-btn active" onclick="setTime(this)">Thời gian</button>
-        <button class="time-btn"        onclick="setTime(this)">Thời gian thực</button>
-      </div>
-      <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()" title="Chuyển giao diện">
-        <!-- icon injected by JS -->
-      </button>
-    </div>
-  </header>
-
-  <div class="content">
-
-    <!-- STAT CARDS — rendered by JS -->
-    <div class="stats-row" id="statsRow"></div>
-
-    <!-- MID ROW -->
-    <div class="mid-row">
-
-      <!-- BAR CHART CARD -->
-      <div class="chart-card">
-        <div class="card-header">
-          <div>
-            <div class="card-title">Xu hướng đơn hàng</div>
-            <div class="card-sub">Theo dõi qua các tháng</div>
-          </div>
-          <div class="seg-toggle">
-            <button class="seg-btn active" onclick="setSeg(this,'both')">Cả 2</button>
-            <button class="seg-btn"        onclick="setSeg(this,'b2c')">B2C</button>
-            <button class="seg-btn"        onclick="setSeg(this,'done')">Đơn hoàn</button>
-          </div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5Q-T Control Hub - Hệ điều hành Hậu cần nội đô MFC</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#f8f9fa] font-sans selection:bg-black selection:text-white flex overflow-hidden"
+  >
+    <aside
+      class="w-16 md:w-64 bg-white border-r border-gray-200 flex flex-col items-center md:items-start py-6 px-0 md:px-4 shrink-0 transition-all z-20"
+    >
+      <div
+        class="flex items-center gap-3 px-2 mb-10 w-full justify-center md:justify-start"
+      >
+        <div
+          class="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-xl rounded-sm logo-box"
+        >
+          5
         </div>
-
-        <!-- Bar chart injected by JS -->
-        <div class="bar-chart" id="barChart"></div>
-
-        <div class="chart-legend">
-          <div class="legend-item">
-            <div class="legend-dot" style="background:#4f6ef7"></div> B2C
-          </div>
-          <div class="legend-item">
-            <div class="legend-dot" style="background:#6b7280"></div> Đơn hoàn
-          </div>
-        </div>
+        <span class="font-bold text-xl tracking-tight hidden md:block font-head"
+          >5Q-T Hub</span
+        >
       </div>
 
-      <!-- ISSUES CARD -->
-      <div class="issues-card">
-        <div class="card-header">
-          <div class="card-title">Vấn đề cần xử lý</div>
-        </div>
+      <nav class="flex flex-col gap-2 w-full flex-1">
+        <button
+          class="nav-item flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold transition-colors bg-gray-50 border-r-2 border-black active-nav"
+        >
+          <i data-lucide="activity" class="w-5 h-5 text-current"></i>
+          <span class="hidden md:block">Tổng quan</span>
+        </button>
+        <button
+          class="nav-item flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+        >
+          <i data-lucide="box" class="w-5 h-5"></i>
+          <span class="hidden md:block">Tồn kho</span>
+        </button>
+        <button
+          class="nav-item flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+        >
+          <i data-lucide="zap" class="w-5 h-5"></i>
+          <span class="hidden md:block">Điều hướng</span>
+        </button>
+        <button
+          class="nav-item flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+        >
+          <i data-lucide="layers" class="w-5 h-5"></i>
+          <span class="hidden md:block">Vận hành</span>
+        </button>
+        <button
+          class="nav-item flex items-center gap-3 w-full px-4 py-3 text-sm font-semibold transition-colors hover:bg-gray-50"
+        >
+          <i data-lucide="wallet" class="w-5 h-5"></i>
+          <span class="hidden md:block">Tài chính</span>
+        </button>
+      </nav>
+    </aside>
 
-        <div class="donut-wrap">
-          <svg width="140" height="140" viewBox="0 0 140 140" id="donutSvg">
-            <!-- Track -->
-            <circle cx="70" cy="70" r="52" fill="none" stroke="#2a2e36" stroke-width="18"/>
-            <!-- Segments (animated by JS) -->
-            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--yellow)"
-              stroke-width="18" stroke-linecap="butt"
-              stroke-dasharray="0 327" transform="rotate(-90 70 70)"
-              id="donutYellow" style="transition: stroke-dasharray 1s ease"/>
-            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--blue)"
-              stroke-width="18" stroke-linecap="butt"
-              stroke-dasharray="0 327" transform="rotate(-90 70 70)"
-              id="donutBlue"   style="transition: stroke-dasharray 1s .15s ease"/>
-            <circle cx="70" cy="70" r="52" fill="none" stroke="var(--red)"
-              stroke-width="18" stroke-linecap="butt"
-              stroke-dasharray="0 327" transform="rotate(-90 70 70)"
-              id="donutRed"    style="transition: stroke-dasharray 1s .3s ease"/>
-          </svg>
-          <div class="donut-label">
-            <div class="donut-num" id="issueTotal">0</div>
-            <div class="donut-sub">Vấn đề</div>
-          </div>
-        </div>
-
-        <!-- Issue rows injected by JS -->
-        <div class="issue-rows" id="issueRows"></div>
-      </div>
-    </div>
-
-    <!-- COST CARD -->
-    <div class="cost-card">
-      <div class="card-header">
+    <div class="flex-1 flex flex-col h-screen overflow-hidden main-layout">
+      <header
+        class="bg-white border-b border-gray-200 h-16 flex items-center justify-between px-8 shrink-0 z-10"
+      >
         <div>
-          <div class="card-title">Chi phí fulfillment hàng tháng</div>
-          <div class="card-sub">Phân tích theo danh mục — đơn vị: triệu VNĐ</div>
+          <h1 class="text-xl font-bold tracking-tight font-head">
+            Bảng điều khiển trung tâm
+          </h1>
+          <p class="text-xs font-medium card-sub">
+            Hệ điều hành Hậu cần nội đô MFC
+          </p>
         </div>
-      </div>
-      <!-- Cost bars injected by JS -->
-      <div class="cost-bars" id="costBars"></div>
+        <div class="flex items-center gap-4">
+          <div
+            class="time-toggle flex bg-gray-100 border border-gray-200 rounded-lg overflow-hidden p-0.5"
+          >
+            <button
+              class="time-btn active text-xs font-semibold px-3 py-1.5 transition-all"
+              id="btn-period"
+            >
+              Thời gian
+            </button>
+            <button
+              class="time-btn text-xs font-semibold px-3 py-1.5 transition-all"
+              id="btn-realtime"
+            >
+              Thời gian thực
+            </button>
+          </div>
+          <button
+            id="themeBtn"
+            class="theme-toggle w-9 h-9 border border-gray-200 bg-white rounded-lg flex items-center justify-center transition-all hover:border-gray-400"
+            title="Chuyển đổi giao diện"
+          >
+            <i data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+          <span
+            class="flex items-center gap-2 text-xs font-semibold bg-green-50 text-green-700 px-3 py-1.5 rounded-full border border-green-200 status-online"
+          >
+            <span class="relative flex h-2 w-2">
+              <span
+                class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"
+              ></span>
+              <span
+                class="relative inline-flex rounded-full h-2 w-2 bg-green-500"
+              ></span>
+            </span>
+            Hệ thống Online
+          </span>
+          <div
+            class="w-8 h-8 bg-gray-100 border border-gray-300 rounded-full flex items-center justify-center font-bold text-sm user-avatar"
+          >
+            M
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 overflow-y-auto p-4 md:p-8 space-y-6">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 xl:grid-cols-2 gap-6">
+          <div
+            class="col-span-1 xl:col-span-2 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4"
+            id="statsRow"
+          ></div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)] col-span-1 xl:col-span-2"
+          >
+            <div class="flex justify-between items-center mb-6 flex-wrap gap-4">
+              <div>
+                <h2
+                  class="text-lg font-bold flex items-center gap-2 uppercase tracking-wide font-head"
+                >
+                  <i data-lucide="box" class="w-5 h-5 text-gray-400"></i>
+                  Tầm nhìn Tồn kho Đa điểm
+                </h2>
+                <p class="text-sm card-sub">
+                  Bản đồ tồn kho trực quan. Cảnh báo Low-stock tự động.
+                </p>
+              </div>
+              <button
+                class="text-xs bg-black text-white px-4 py-2 font-semibold hover:bg-gray-800 transition-colors uppercase btn-primary"
+              >
+                + Tạo lệnh nhập hàng
+              </button>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-sm text-left table-content">
+                <thead
+                  class="text-xs uppercase bg-gray-50 border-b border-gray-200"
+                >
+                  <tr>
+                    <th class="px-4 py-3 font-semibold">Sản phẩm</th>
+                    <th class="px-4 py-3 font-semibold">Trạm Q1</th>
+                    <th class="px-4 py-3 font-semibold">Trạm Q3</th>
+                    <th class="px-4 py-3 font-semibold">Trạm Q10</th>
+                    <th class="px-4 py-3 font-semibold">Trạng thái</th>
+                  </tr>
+                </thead>
+                <tbody id="inventory-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)]"
+          >
+            <div class="flex justify-between items-start mb-4 flex-wrap gap-2">
+              <div>
+                <h2
+                  class="text-lg font-bold uppercase tracking-wide font-head flex items-center gap-2"
+                >
+                  <i
+                    data-lucide="bar-chart-3"
+                    class="w-5 h-5 text-indigo-500"
+                  ></i>
+                  Xu hướng đơn hàng trung tâm
+                </h2>
+                <p class="text-sm card-sub">Theo dõi qua các tháng vận hành</p>
+              </div>
+              <div
+                class="seg-toggle flex bg-gray-100 border border-gray-200 rounded-md overflow-hidden p-0.5"
+              >
+                <button
+                  class="seg-btn active text-xs font-mono px-2.5 py-1 transition-all"
+                  onclick="setSeg(this, 'both')"
+                >
+                  Cả 2
+                </button>
+                <button
+                  class="seg-btn text-xs font-mono px-2.5 py-1 transition-all"
+                  onclick="setSeg(this, 'b2c')"
+                >
+                  B2C
+                </button>
+                <button
+                  class="seg-btn text-xs font-mono px-2.5 py-1 transition-all"
+                  onclick="setSeg(this, 'done')"
+                >
+                  Đơn hoàn
+                </button>
+              </div>
+            </div>
+
+            <div class="bar-chart mt-6" id="barChart"></div>
+
+            <div
+              class="chart-legend flex gap-4 mt-4 pt-4 border-t border-gray-100"
+            >
+              <div class="legend-item flex items-center gap-2 text-xs">
+                <div
+                  class="legend-dot w-2.5 h-2.5 rounded-full"
+                  style="background: #4f6ef7"
+                ></div>
+                B2C
+              </div>
+              <div class="legend-item flex items-center gap-2 text-xs">
+                <div
+                  class="legend-dot w-2.5 h-2.5 rounded-full"
+                  style="background: #6b7280"
+                ></div>
+                Đơn hoàn
+              </div>
+            </div>
+          </div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)]"
+          >
+            <div class="mb-4">
+              <h2
+                class="text-lg font-bold uppercase tracking-wide font-head flex items-center gap-2"
+              >
+                <i
+                  data-lucide="alert-triangle"
+                  class="w-5 h-5 text-amber-500"
+                ></i>
+                Vấn đề cần xử lý gấp
+              </h2>
+              <p class="text-sm card-sub">
+                Phân luồng lỗi vận hành lưu kho thực tế
+              </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 items-center">
+              <div class="donut-wrap relative flex justify-center py-2">
+                <svg
+                  width="140"
+                  height="140"
+                  viewBox="0 0 140 140"
+                  id="donutSvg"
+                >
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#e5e7eb"
+                    stroke-width="16"
+                    class="donut-track"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#f5c542"
+                    stroke-width="16"
+                    stroke-dasharray="0 327"
+                    transform="rotate(-90 70 70)"
+                    id="donutYellow"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#4f6ef7"
+                    stroke-width="16"
+                    stroke-dasharray="0 327"
+                    transform="rotate(-90 70 70)"
+                    id="donutBlue"
+                  />
+                  <circle
+                    cx="70"
+                    cy="70"
+                    r="52"
+                    fill="none"
+                    stroke="#ef4444"
+                    stroke-width="16"
+                    stroke-dasharray="0 327"
+                    transform="rotate(-90 70 70)"
+                    id="donutRed"
+                  />
+                </svg>
+                <div
+                  class="donut-label absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center"
+                >
+                  <div
+                    class="donut-num text-3xl font-black font-head"
+                    id="issueTotal"
+                  >
+                    0
+                  </div>
+                  <div
+                    class="donut-sub text-[10px] uppercase font-bold tracking-wider card-sub"
+                  >
+                    Sự cố
+                  </div>
+                </div>
+              </div>
+              <div class="issue-rows space-y-2" id="issueRows"></div>
+            </div>
+          </div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)]"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h2
+                  class="text-lg font-bold flex items-center gap-2 uppercase tracking-wide font-head"
+                >
+                  <i data-lucide="zap" class="w-5 h-5 text-blue-500"></i>
+                  Điều hướng tự động (Live API)
+                </h2>
+                <p class="text-sm card-sub">
+                  Quét tọa độ & Bắn lệnh đến Trạm gần nhất.
+                </p>
+              </div>
+            </div>
+            <div class="space-y-3" id="live-orders-container"></div>
+          </div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)]"
+          >
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h2
+                  class="text-lg font-bold flex items-center gap-2 uppercase tracking-wide font-head"
+                >
+                  <i data-lucide="activity" class="w-5 h-5 text-gray-400"></i>
+                  Tiến độ nội bộ (Micro-Tracking)
+                </h2>
+                <p class="text-sm card-sub">
+                  Theo dõi trạng thái từng cú nhấp chuột trong kho.
+                </p>
+              </div>
+            </div>
+            <div class="space-y-6 mt-4" id="tracking-container"></div>
+          </div>
+
+          <div
+            class="dashboard-card bg-white p-6 border border-gray-200 rounded-none shadow-[2px_2px_0px_rgba(0,0,0,0.05)] xl:col-span-2 flex flex-col lg:flex-row gap-8"
+          >
+            <div class="flex-1">
+              <div class="flex justify-between items-start mb-4">
+                <div>
+                  <h2
+                    class="text-lg font-bold flex items-center gap-2 uppercase tracking-wide font-head"
+                  >
+                    <i data-lucide="wallet" class="w-5 h-5 text-gray-400"></i>
+                    Ví Pay-as-you-go & Tiền trình chi trả
+                  </h2>
+                  <p class="text-sm card-sub">
+                    Tính phí thời gian thực theo thể tích & đơn hàng.
+                  </p>
+                </div>
+              </div>
+
+              <div
+                class="balance-box bg-gray-50 p-6 border border-gray-200 flex flex-col md:flex-row justify-between items-center gap-4 mb-4"
+              >
+                <div>
+                  <div class="text-sm card-sub font-medium mb-1">
+                    Số dư hiện tại
+                  </div>
+                  <div class="text-4xl font-black font-mono tracking-tighter">
+                    <span id="balance-amount">5,420,000</span>
+                    <span class="text-xl text-gray-400 font-sans">VND</span>
+                  </div>
+                </div>
+                <button
+                  class="w-full md:w-auto bg-black text-white px-6 py-3 font-bold hover:bg-gray-800 transition-colors uppercase text-sm tracking-wide btn-primary"
+                >
+                  Nạp tiền ngay
+                </button>
+              </div>
+
+              <div
+                class="grid grid-cols-1 md:grid-cols-3 gap-2 text-xs pt-2 border-t border-gray-100"
+              >
+                <div
+                  class="p-2 border border-dashed border-gray-200 rounded-sm"
+                >
+                  <span class="card-sub block mb-0.5">Phí lưu kho hôm nay</span>
+                  <span class="font-bold text-red-500 font-mono"
+                    >-45,200 đ</span
+                  >
+                </div>
+                <div
+                  class="p-2 border border-dashed border-gray-200 rounded-sm"
+                >
+                  <span class="card-sub block mb-0.5"
+                    >Phí đóng gói (14 đơn)</span
+                  >
+                  <span class="font-bold text-red-500 font-mono"
+                    >-70,000 đ</span
+                  >
+                </div>
+                <div
+                  class="p-2 border border-dashed border-gray-200 rounded-sm bg-gray-50 burn-rate-card"
+                >
+                  <span class="font-bold block mb-0.5">Burn Rate dự kiến</span>
+                  <span class="font-semibold card-sub">~120,000 đ/ngày</span>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="w-full lg:w-2/5 border-t lg:border-t-0 lg:border-l border-gray-200 pt-6 lg:pt-0 lg:pl-6"
+            >
+              <div class="mb-4">
+                <span
+                  class="text-sm font-bold uppercase tracking-wider font-head block"
+                  >Hạng mục chi phí Fulfillment</span
+                >
+                <span class="text-xs card-sub"
+                  >Đơn vị thống kê: Triệu VNĐ (M)</span
+                >
+              </div>
+              <div class="cost-bars space-y-3" id="costBars"></div>
+            </div>
+          </div>
+        </div>
+      </main>
     </div>
 
-  </div><!-- .content -->
-</main>
-
-<script src="main.js"></script>
-</body>
+    <script src="main.js"></script>
+  </body>
 </html>
