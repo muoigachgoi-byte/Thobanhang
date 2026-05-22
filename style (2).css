@@ -1,0 +1,632 @@
+/* ═══════════════════════════════════════
+   5Q-T CONTROL HUB — DESIGN TOKENS v2
+   Light: Clean enterprise navy
+   Dark:  GitHub-style deep dark
+═══════════════════════════════════════ */
+:root {
+  /* Surfaces */
+  --bg:      #f0f2f5;
+  --surface: #ffffff;
+  --card:    #ffffff;
+  --card-alt:#f6f8fb;
+
+  /* Borders */
+  --border:    #dde1e9;
+  --border-hi: #b0b8c8;
+
+  /* Text */
+  --text:  #0f1923;
+  --muted: #5a6680;
+  --dim:   #7a8499;
+
+  /* Accent — navy blue replaces pure black */
+  --accent:      #1e3a5f;
+  --accent-mid:  #2a4f7c;
+  --accent-text: #ffffff;
+
+  /* Status colors */
+  --yellow: #c8870e;
+  --blue:   #1e6fc4;
+  --red:    #c9302c;
+  --green:  #1a9154;
+
+  /* Typography */
+  --font-head: "Syne", sans-serif;
+  --font-mono: "DM Mono", monospace;
+
+  /* Shape */
+  --radius:    2px;
+  --radius-lg: 4px;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 3px rgba(30,58,95,0.07), 0 1px 2px rgba(30,58,95,0.05);
+  --shadow-md: 0 4px 12px rgba(30,58,95,0.10), 0 2px 4px rgba(30,58,95,0.06);
+
+  /* Transitions */
+  --transition: background 0.28s ease, color 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+/* ════════════════════════════════════════
+   DARK MODE TOKENS
+════════════════════════════════════════ */
+body.dark {
+  --bg:      #0d1117;
+  --surface: #161b22;
+  --card:    #1c2330;
+  --card-alt:#1a1f29;
+
+  --border:    #2a3040;
+  --border-hi: #3d4a5e;
+
+  --text:  #e6edf3;
+  --muted: #8b96a8;
+  --dim:   #adb8c8;
+
+  --accent:      #58a6ff;
+  --accent-mid:  #79b8ff;
+  --accent-text: #0d1117;
+
+  --yellow: #e3b341;
+  --blue:   #58a6ff;
+  --red:    #f85149;
+  --green:  #3fb950;
+
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.35), 0 1px 2px rgba(0,0,0,0.25);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.45), 0 2px 4px rgba(0,0,0,0.30);
+}
+
+/* ════════════════════════════════════════
+   BASE RESET
+════════════════════════════════════════ */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+.font-head { font-family: var(--font-head); }
+.font-mono  { font-family: var(--font-mono); }
+
+body {
+  background: var(--bg) !important;
+  color: var(--text) !important;
+  transition: var(--transition);
+}
+
+/* ════════════════════════════════════════
+   SIDEBAR
+════════════════════════════════════════ */
+aside {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  transition: var(--transition);
+}
+
+.logo-box {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  transition: var(--transition);
+  font-size: 1.1rem;
+  letter-spacing: -0.02em;
+}
+
+/* Nav items */
+.nav-item {
+  color: var(--muted) !important;
+  border-right: 2px solid transparent;
+  transition: background 0.18s, color 0.18s, border-color 0.18s;
+}
+.nav-item:hover {
+  background-color: var(--card-alt) !important;
+  color: var(--text) !important;
+}
+.nav-item i { color: var(--muted) !important; transition: color 0.18s; }
+.nav-item:hover i { color: var(--text) !important; }
+
+/* Active nav */
+.active-nav {
+  background-color: var(--card-alt) !important;
+  border-right-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+.active-nav i,
+.active-nav span {
+  color: var(--accent) !important;
+}
+
+/* ════════════════════════════════════════
+   HEADER
+════════════════════════════════════════ */
+header {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  transition: var(--transition);
+}
+
+header h1 { color: var(--text) !important; }
+header .card-sub { color: var(--muted) !important; }
+
+/* Status pill */
+.status-online {
+  background: color-mix(in srgb, var(--green) 10%, transparent) !important;
+  color: var(--green) !important;
+  border-color: color-mix(in srgb, var(--green) 25%, transparent) !important;
+  transition: var(--transition);
+}
+
+/* Avatar */
+.user-avatar {
+  background: var(--card-alt) !important;
+  border-color: var(--border-hi) !important;
+  color: var(--text) !important;
+  font-weight: 700;
+}
+
+/* ════════════════════════════════════════
+   TIME & SEGMENT TOGGLE BUTTONS
+════════════════════════════════════════ */
+.time-toggle,
+.seg-toggle {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+  transition: var(--transition);
+}
+
+.time-btn,
+.seg-btn {
+  color: var(--muted);
+  transition: background 0.18s, color 0.18s;
+  border-radius: var(--radius);
+}
+.time-btn:hover,
+.seg-btn:hover {
+  color: var(--text);
+}
+.time-btn.active,
+.seg-btn.active {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+
+/* ════════════════════════════════════════
+   THEME TOGGLE BUTTON
+════════════════════════════════════════ */
+.theme-toggle {
+  background: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--muted) !important;
+  transition: var(--transition);
+}
+.theme-toggle:hover {
+  transform: scale(1.06);
+  border-color: var(--accent) !important;
+  color: var(--accent) !important;
+}
+body.dark .theme-toggle i { color: var(--yellow) !important; }
+
+/* ════════════════════════════════════════
+   DASHBOARD CARDS
+════════════════════════════════════════ */
+.dashboard-card {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+.dashboard-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+/* Stat cards */
+.stat-card {
+  position: relative;
+  overflow: hidden;
+}
+.stat-card::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), transparent);
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.stat-card:hover::before { opacity: 1; }
+
+.stat-value {
+  color: var(--text) !important;
+  letter-spacing: -0.03em;
+}
+
+/* ════════════════════════════════════════
+   TYPOGRAPHY HIERARCHY
+════════════════════════════════════════ */
+h1, h2, h3 {
+  color: var(--text) !important;
+}
+
+.card-sub,
+.text-gray-400,
+.text-gray-500 {
+  color: var(--muted) !important;
+}
+
+/* ════════════════════════════════════════
+   TABLE
+════════════════════════════════════════ */
+table {
+  background-color: var(--surface) !important;
+  border-color: var(--border) !important;
+}
+thead {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+}
+th {
+  color: var(--muted) !important;
+  font-size: 0.7rem;
+  letter-spacing: 0.07em;
+}
+td {
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+tr:hover td {
+  background-color: var(--card-alt) !important;
+}
+tbody tr {
+  border-color: var(--border) !important;
+  transition: background 0.12s;
+}
+
+/* ════════════════════════════════════════
+   PRIMARY BUTTON
+════════════════════════════════════════ */
+.btn-primary {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+  border: none;
+  transition: background 0.18s, box-shadow 0.18s, transform 0.12s;
+  letter-spacing: 0.04em;
+}
+.btn-primary:hover {
+  background-color: var(--accent-mid) !important;
+  box-shadow: 0 2px 8px rgba(30,58,95,0.25);
+  transform: translateY(-1px);
+}
+
+/* ════════════════════════════════════════
+   BAR CHART
+════════════════════════════════════════ */
+.bar-chart {
+  height: 200px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  padding-top: 10px;
+  position: relative;
+  width: 100%;
+}
+
+.gridlines {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+.gridline {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  opacity: 0.7;
+  position: relative;
+}
+.gridline span {
+  position: absolute;
+  right: 4px;
+  top: -8px;
+  font-size: 8px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+.bar-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  height: 100%;
+  justify-content: flex-end;
+  position: relative;
+  z-index: 1;
+}
+.bar-wrap {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+}
+
+.bar {
+  width: 40%;
+  border-radius: var(--radius) var(--radius) 0 0;
+  position: relative;
+  cursor: pointer;
+  min-height: 2px;
+  transition: opacity 0.15s, filter 0.15s;
+}
+
+/* Light: navy-to-sky gradient */
+.bar.bar-b2c {
+  background: linear-gradient(180deg, #4a86c8 0%, var(--accent) 100%);
+}
+.bar.bar-done {
+  background: linear-gradient(180deg, var(--border-hi) 0%, var(--muted) 100%);
+}
+
+/* Dark: electric blue with glow */
+body.dark .bar.bar-b2c {
+  background: linear-gradient(180deg, #79b8ff 0%, #58a6ff 100%);
+  box-shadow: 0 0 8px rgba(88,166,255,0.30);
+}
+body.dark .bar.bar-done {
+  background: linear-gradient(180deg, #3d4a5e 0%, #2a3040 100%);
+  box-shadow: none;
+}
+
+.bar:hover {
+  opacity: 0.88;
+  filter: brightness(1.1);
+}
+body.dark .bar.bar-b2c:hover {
+  box-shadow: 0 0 14px rgba(88,166,255,0.55);
+}
+
+/* Bar tooltip */
+.bar-tooltip {
+  position: absolute;
+  bottom: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--accent);
+  color: var(--accent-text);
+  font-size: 9px;
+  padding: 3px 7px;
+  border-radius: var(--radius);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s;
+  z-index: 50;
+  font-family: var(--font-mono);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+body.dark .bar-tooltip {
+  background: #e6edf3;
+  color: #0d1117;
+}
+.bar:hover .bar-tooltip { opacity: 1; }
+
+.bar-label {
+  font-size: 9px;
+  color: var(--muted);
+  font-family: var(--font-mono);
+}
+
+/* ════════════════════════════════════════
+   DONUT CHART
+════════════════════════════════════════ */
+#donutSvg {
+  transition: transform 0.5s;
+  filter: drop-shadow(0 0 0px transparent);
+}
+body.dark #donutSvg {
+  filter: drop-shadow(0 0 6px rgba(88,166,255,0.15));
+}
+
+.donut-track { stroke: var(--border); }
+
+.donut-num {
+  color: var(--text) !important;
+  letter-spacing: -0.03em;
+}
+.donut-sub { color: var(--muted) !important; }
+
+/* Issue rows */
+.issue-row {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+  transition: var(--transition);
+}
+
+/* ════════════════════════════════════════
+   COST BARS
+════════════════════════════════════════ */
+.cost-track {
+  background: var(--border);
+  border-radius: 0;
+}
+.cost-fill {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 50%, transparent), var(--accent));
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+body.dark .cost-fill {
+  background: linear-gradient(90deg, #3a6d9e, #58a6ff);
+  box-shadow: 0 0 6px rgba(88,166,255,0.20);
+}
+
+.cost-name { color: var(--text) !important; }
+.cost-val  { color: var(--accent) !important; }
+
+/* ════════════════════════════════════════
+   BALANCE BOX
+════════════════════════════════════════ */
+.balance-box {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+  transition: var(--transition);
+}
+
+/* Balance number */
+.balance-box .font-mono {
+  color: var(--text) !important;
+  letter-spacing: -0.04em;
+}
+.balance-box .text-gray-400 {
+  color: var(--muted) !important;
+}
+
+/* Burn rate / dashed cost cells */
+.burn-rate-card {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+  transition: var(--transition);
+}
+.burn-rate-card span { color: var(--text) !important; }
+
+/* ════════════════════════════════════════
+   LIVE ORDERS
+════════════════════════════════════════ */
+/* Order cards */
+#live-orders-container > div {
+  background-color: var(--card-alt) !important;
+  border-color: var(--border) !important;
+  transition: var(--transition);
+}
+#live-orders-container .font-bold { color: var(--text) !important; }
+
+/* Routed-to badge */
+#live-orders-container .text-blue-600 {
+  color: var(--blue) !important;
+}
+#live-orders-container .bg-blue-50 {
+  background-color: color-mix(in srgb, var(--blue) 10%, transparent) !important;
+  border-color: color-mix(in srgb, var(--blue) 20%, transparent) !important;
+}
+body.dark #live-orders-container .bg-blue-50 {
+  background-color: rgba(88,166,255,0.12) !important;
+  border-color: rgba(88,166,255,0.25) !important;
+}
+
+/* Platform icons */
+#live-orders-container .bg-black  { background-color: #0f1923 !important; }
+#live-orders-container .bg-orange-500 { background-color: #e05a00 !important; }
+
+/* Arrow / divider lines */
+#live-orders-container .bg-gray-300 {
+  background-color: var(--border-hi) !important;
+}
+
+/* ════════════════════════════════════════
+   MICRO-TRACKING STEPS
+════════════════════════════════════════ */
+#tracking-container .bg-gray-100,
+#tracking-container .dark\:bg-zinc-800 {
+  background-color: var(--card-alt) !important;
+  color: var(--muted) !important;
+}
+
+/* Progress line */
+#tracking-container .bg-black {
+  background-color: var(--accent) !important;
+}
+body.dark #tracking-container .bg-black {
+  background-color: var(--accent) !important;
+  box-shadow: 0 0 6px rgba(88,166,255,0.4);
+}
+#tracking-container .bg-gray-100 + div { background-color: var(--border) !important; }
+
+/* Step circles */
+#tracking-container .border-current {
+  border-color: var(--accent) !important;
+}
+#tracking-container .ring-gray-200 { --tw-ring-color: var(--border); }
+#tracking-container .bg-white { background-color: var(--surface) !important; }
+
+/* Completed step dot */
+#tracking-container .bg-black.text-white {
+  background-color: var(--accent) !important;
+  color: var(--accent-text) !important;
+}
+
+/* Step labels */
+#tracking-container .font-bold.text-current { color: var(--text) !important; }
+#tracking-container .card-sub { color: var(--muted) !important; }
+
+/* ════════════════════════════════════════
+   LOW-STOCK & STATUS BADGES
+════════════════════════════════════════ */
+/* Restock alert */
+.bg-red-50 {
+  background-color: color-mix(in srgb, var(--red) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--red) 22%, transparent) !important;
+}
+body.dark .bg-red-50 {
+  background-color: rgba(248,81,73,0.10) !important;
+  border-color: rgba(248,81,73,0.28) !important;
+}
+.text-red-700 { color: var(--red) !important; }
+.text-red-600 { color: var(--red) !important; }
+.text-red-500 { color: var(--red) !important; }
+
+/* Green status */
+.text-green-700,
+.text-green-600 { color: var(--green) !important; }
+.bg-green-50 {
+  background-color: color-mix(in srgb, var(--green) 8%, transparent) !important;
+  border-color: color-mix(in srgb, var(--green) 20%, transparent) !important;
+}
+body.dark .bg-green-50 {
+  background-color: rgba(63,185,80,0.10) !important;
+  border-color: rgba(63,185,80,0.25) !important;
+}
+
+/* ════════════════════════════════════════
+   SECTION DIVIDERS
+════════════════════════════════════════ */
+.border-gray-100,
+.border-gray-200 {
+  border-color: var(--border) !important;
+}
+.border-dashed { border-style: dashed; }
+
+/* Small dashed cost cells */
+.border-dashed.border-gray-200 {
+  border-color: var(--border) !important;
+  background-color: transparent !important;
+  transition: var(--transition);
+}
+.border-dashed.border-gray-200 .card-sub { color: var(--muted) !important; }
+
+/* ════════════════════════════════════════
+   ANIMATIONS
+════════════════════════════════════════ */
+.animate-fade-in {
+  animation: fadeIn 0.35s ease-out both;
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-5px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════
+   GRAIN OVERLAY (subtle texture)
+════════════════════════════════════════ */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.018;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 256px;
+  z-index: 9999;
+}
+body.dark::after { opacity: 0.03; }
